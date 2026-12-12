@@ -1,16 +1,28 @@
-# React + Vite
+# tesorero-web frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite frontend with an AWS Amplify Gen 2 backend scaffold.
 
-Currently, two official plugins are available:
+## Authentication configuration
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The frontend authenticates directly against the existing Amazon Cognito User Pool used by the legacy Vue application. It does not provision a new User Pool.
 
-## React Compiler
+1. Copy `.env.example` to `.env.local`.
+2. Confirm the values in `.env.local` match the intended Cognito User Pool and App Client.
+3. Install dependencies with `npm ci`.
+4. Start the local development server with `npm run dev`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The Cognito identifiers are public application configuration, not credentials. Do not put AWS access keys, client secrets, or other secrets in Vite environment variables; `VITE_*` values are included in the browser bundle.
 
-## Expanding the Oxlint configuration
+## Current implementation
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Amplify JavaScript v6 configured for email sign-in against the existing User Pool.
+- Amplify UI React `Authenticator`, with self-service sign-up hidden to match the Vue login screen.
+- The existing Fresnos logo and email placeholder are retained.
+- A basic authenticated Welcome page and an Entities placeholder are included.
+- `amplify/backend.ts` remains an Amplify Gen 2 backend entry point, currently with no resources, so it will not create a second Cognito User Pool.
+
+## Important deployment notes
+
+- No AWS resources are created or changed by `npm run dev` or `npm run build`.
+- Before production, verify the Cognito App Client's authentication flows and any OAuth/callback settings. A separate App Client for the React application may be preferable.
+- The backend API endpoint and route contracts are intentionally not configured yet. Coordinate those with the backend project before adding API calls.
